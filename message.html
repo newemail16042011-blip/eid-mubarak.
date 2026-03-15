@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>For Zanib</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #000000, #0a0a1a, #1a1a2e);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+        
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Shooting Stars */
+        .shooting-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+            border-radius: 50%;
+            animation: shoot 3s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateX(300px) translateY(300px) rotate(-45deg); opacity: 0; }
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 50px;
+            right: 50px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #fffacd, #f0e68c, #daa520);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 30px rgba(255, 250, 205, 0.8),
+                0 0 60px rgba(255, 250, 205, 0.5);
+            z-index: 0;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 250, 205, 0.8), 0 0 60px rgba(255, 250, 205, 0.5); }
+            50% { box-shadow: 0 0 45px rgba(255, 250, 205, 1), 0 0 80px rgba(255, 250, 205, 0.7); }
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 18px;
+            width: 16px;
+            height: 16px;
+            background: rgba(200, 180, 100, 0.3);
+            border-radius: 50%;
+        }
+
+        /* Container */
+        .container {
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+        }
+        
+        h1 {
+            font-size: 38px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            margin: 15px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.15); }
+        }
+        
+        .message {
+            font-size: 18px;
+            line-height: 1.9;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            text-align: left;
+        }
+
+        .message p {
+            margin-bottom: 20px;
+        }
+
+        .message p:first-letter {
+            font-size: 20px;
+        }
+
+        .message .apology {
+            color: #f0e68c;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 25px !important;
+        }
+
+        .message .heartfelt {
+            color: #ff69b4;
+        }
+        
+        .back-btn {
+            margin-top: 20px;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Top Left Back Button */
+        .back-btn-top {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 20;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Envelope Button Top Right */
+        .envelope-btn-top {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #ff6b6b 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 20;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(192, 57, 43, 0.4);
+        }
+
+        .envelope-btn-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(192, 57, 43, 0.6);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            body {
+                overflow-y: auto;
+                min-height: 100vh;
+            }
+
+            .back-btn-top {
+                top: 10px;
+                left: 10px;
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+
+            .envelope-btn-top {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 11px;
+            }
+
+            .moon {
+                top: 30px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+
+            .container {
+                padding: 15px;
+                padding-top: 100px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .heart-icon {
+                font-size: 40px;
+            }
+
+            .message {
+                padding: 15px;
+            }
+
+            .message p {
+                font-size: 14px;
+            }
+
+            .message .apology {
+                font-size: 14px;
+            }
+
+            .back-btn {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Left Back Button -->
+    <a href="main.html" class="back-btn-top">← Back</a>
+
+
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Shooting Stars -->
+    <div class="shooting-stars" id="shooting-stars"></div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <div class="container">
+        <div class="heart-icon">🌙</div>
+        <h1>For Zanib</h1>
+        
+        <div class="message">
+            <p class="apology">First of all… I'm already sorry, Zanib, for saying all this here. But I had a small hope in my heart, so I wished you.</p>
+            
+            <p>I know you're not mine anymore. You belong to someone else now, and I truly respect that. But it has been two years and I still haven't been able to move on… maybe I never will. I tried twice, but it didn't work. And honestly, now I don't even want to try anymore.</p>
+            
+            <p>I know none of this probably matters to you. Maybe you even hate me now… maybe while reading this you're thinking it's all nonsense, or maybe you're even cursing me for disturbing you. And if you feel that way, I understand.</p>
+            
+            <p class="heartfelt">Maybe you don't love me anymore… but the truth is, I still do.</p>
+            
+            <p>I also know you will probably never come back to me, because you already have someone in your life who is better than me, someone who makes you happier than I ever could. And I truly hope he always keeps you happy.</p>
+            
+            <p>But even knowing all this… somewhere in my heart, I'll still be here, quietly waiting. Not to disturb you, not to force anything… just with the same feelings that never really left.</p>
+            
+            <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.2); margin: 30px 0;">
+            
+            <p style="text-align: center; color: #f0e68c; font-style: italic; margin-bottom: 25px;">Last time jab tum ne mujhe TikTok par message karke kaha tha ke meri photos delete kar do, aur yeh bhi bola tha ke <span style="color: #ff69b4;">"tum jaise larkon ka kya pata, kuch bhi kar dein"</span>… to bas itni si baat yaad rakhna.</p>
+            
+            <p style="text-align: center; margin-bottom: 20px;">Agar main waqai un larkon jaisa hota na, to aaj tum ro rahi hoti aur main tum par hans raha hota.</p>
+            
+            <p style="text-align: center; margin-bottom: 20px;">Lekin tum mujhe bohat achi tarah janti ho… main ne hamesha tumhari respect ki hai, aur aaj bhi karta hoon.</p>
+            
+            <p style="text-align: center; margin-bottom: 20px; color: #f0e68c;">Mujhe dukh sirf is baat ka hua tha ke jis insaan ko main itni izzat deta hoon, us ne us din mere bare mein aisi baat keh di.</p>
+            
+            <p style="text-align: center; margin-bottom: 20px;">Main un logon mein se nahi hoon jo kisi ki izzat ya yaadon se khelte hain.</p>
+            
+            <p style="text-align: center; margin-bottom: 20px;">Waise bhi… hum to <span style="color: #ff69b4; font-weight: bold;">aap ke ishq ke hain</span></p>
+            
+            <p style="text-align: center; margin-bottom: 20px;">Aur <span style="color: #FFD700; font-weight: bold;">ashiqeen</span> ke baare mein Nusrat Fateh Ali Khan ne bhi bohat khoobsurat baat kahi hai:</p>
+            
+            <p style="text-align: center; color: #87CEEB; font-style: italic; font-size: 20px; margin-top: 25px; text-shadow: 0 0 10px rgba(135, 206, 235, 0.5);">"Ashiq kabhi mashooq ko ruswa nahi krty"</p>
+        </div>
+        
+        <a href="main.html" class="back-btn">← Back to Home</a>
+    </div>
+
+    <script>
+        // Generate stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2 + 0.5;
+                const delay = Math.random() * 5;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        createStars();
+
+        // Generate shooting stars
+        function createShootingStars() {
+            const container = document.getElementById('shooting-stars');
+            const count = 5;
+            
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.top = Math.random() * 60 + '%';
+                star.style.left = Math.random() * 50 + '%';
+                star.style.animationDelay = Math.random() * 8 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(star);
+            }
+        }
+
+        createStars();
+        createShootingStars();
+    </script>
+</body>
+</html>

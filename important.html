@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Important - For Zanib</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0a0a1a, #1a1a2e, #16213e);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+        
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Moon */
+        .moon {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, #fffacd, #f0e68c, #daa520);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 30px rgba(255, 250, 205, 0.8),
+                0 0 60px rgba(255, 250, 205, 0.5);
+            z-index: 0;
+            animation: moonGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% { box-shadow: 0 0 30px rgba(255, 250, 205, 0.8), 0 0 60px rgba(255, 250, 205, 0.5); }
+            50% { box-shadow: 0 0 45px rgba(255, 250, 205, 1), 0 0 80px rgba(255, 250, 205, 0.7); }
+        }
+
+        .moon::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            width: 14px;
+            height: 14px;
+            background: rgba(200, 180, 100, 0.3);
+            border-radius: 50%;
+        }
+
+        /* Container */
+        .container {
+            text-align: center;
+            padding: 40px;
+            position: relative;
+            z-index: 10;
+            max-width: 650px;
+        }
+        
+        h1 {
+            font-size: 38px;
+            background: linear-gradient(135deg, #f0e68c, #daa520);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            font-size: 80px;
+            margin: 15px 0;
+            animation: gentleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .message {
+            font-size: 18px;
+            line-height: 1.9;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            text-align: left;
+        }
+
+        .message p {
+            margin-bottom: 20px;
+        }
+
+        .message p:last-child {
+            margin-bottom: 0;
+        }
+
+        .message .emotional-text {
+            color: #f0e68c;
+            font-weight: bold;
+            text-align: center;
+            font-size: 20px;
+            margin: 25px 0;
+        }
+
+        .message .special {
+            color: #87CEEB;
+            font-style: italic;
+        }
+
+        .message .heartfelt {
+            color: #ff6b6b;
+        }
+
+        .message .highlight {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            margin: 0 10px;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .back-btn.emotional {
+            background: linear-gradient(135deg, #4a90a4 0%, #2c5364 100%);
+            box-shadow: 0 5px 20px rgba(74, 144, 164, 0.4);
+        }
+
+        .back-btn.emotional:hover {
+            box-shadow: 0 8px 25px rgba(74, 144, 164, 0.6);
+        }
+
+        /* Top Left Back Button */
+        .back-btn-top {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            z-index: 20;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-btn-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            body {
+                overflow-y: auto;
+                min-height: 100vh;
+            }
+
+            .back-btn-top {
+                top: 10px;
+                left: 10px;
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+
+            .moon {
+                top: 25px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .container {
+                padding: 15px;
+                padding-top: 100px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .icon {
+                font-size: 50px;
+            }
+
+            .message {
+                padding: 15px;
+            }
+
+            .message p {
+                font-size: 14px;
+            }
+
+            .message .emotional-text {
+                font-size: 16px;
+            }
+
+            .back-btn {
+                padding: 12px 20px;
+                font-size: 14px;
+                margin: 5px;
+                display: block;
+                width: 100%;
+                max-width: 200px;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Left Back Button -->
+    <a href="main.html" class="back-btn-top">← Back</a>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Moon -->
+    <div class="moon"></div>
+
+    <div class="container">
+        <div class="icon">🌙</div>
+        <h1>Important Message</h1>
+        
+        <div class="message">
+            <p>Zanib, I know I've already said a lot in the previous message. But there's something more I need to tell you from the bottom of my heart...</p>
+            
+            
+          
+
+            <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.2); margin: 25px 0;">
+
+            <p class="heartfelt" style="text-align: center; margin-bottom: 20px;">Last time jab tum ne mujhe TikTok par message karke kaha tha ke meri photos delete kar do, aur yeh bhi bola tha ke <span style="color: #ff69b4;">"tum jaise larkon ka kya pata, kuch bhi kar dein"</span>… to bas itni si baat yaad rakhna.</p>
+
+            <p style="text-align: center; margin-bottom: 20px;">Agar main waqai un larkon jaisa hota na, to aaj tum ro rahi hoti aur main tum par hans raha hota.</p>
+
+            <p style="text-align: center; margin-bottom: 20px;">Lekin tum mujhe bohat achi tarah janti ho… main ne hamesha tumhari respect ki hai, aur aaj bhi karta hoon.</p>
+
+            <p class="emotional-text" style="margin-bottom: 20px;">Mujhe dukh sirf is baat ka hua tha ke jis insaan ko main itni izzat deta hoon, us ne us din mere bare mein aisi baat keh di.</p>
+
+            <p style="text-align: center; margin-bottom: 20px;">Main un logon mein se nahi hoon jo kisi ki izzat ya yaadon se khelte hain.</p>
+
+            <p style="text-align: center; margin-bottom: 20px;">Waise bhi… hum to <span class="highlight">aap ke ashiq ke hain</span>,</p>
+
+            <p style="text-align: center; margin-bottom: 20px;">aur <span class="highlight">ashiqeen</span> ke baare mein Nusrat Fateh Ali Khan ne bhi bohat khoobsurat baat kahi hai:</p>
+
+            <p class="special" style="text-align: center; font-size: 20px; margin-top: 25px; color: #87CEEB; text-shadow: 0 0 15px rgba(135, 206, 235, 0.5);">"Ashiq kabhi mashooq ko ruswa nahi krty"</p>
+        </div>
+        
+        <!-- Video Section -->
+        <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+            <p style="margin-bottom: 15px; color: #f0e68c;">🎵 Qawali: Ashiq Kabhi Mashooq Ko Ruswa Nahi Krty</p>
+            <video id="qawaliVideo" controls style="width: 100%; max-width: 500px; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.3);">
+                Your browser does not support the video tag.
+            </video>
+            <br><br>
+            <p id="videoStatus" style="color: #87CEEB;">Loading video...</p>
+        </div>
+        
+        <script>
+            // Set video source dynamically to handle special characters
+            const video = document.getElementById('qawaliVideo');
+            const videoSrc = 'qawali.mp4';
+            video.src = videoSrc;
+            
+            video.addEventListener('loadeddata', function() {
+                document.getElementById('videoStatus').textContent = '▶️ Video loaded - Click play to watch';
+                document.getElementById('videoStatus').style.color = '#90EE90';
+            });
+            
+            video.addEventListener('error', function() {
+                document.getElementById('videoStatus').innerHTML = '❌ Video loading failed. <a href="' + videoSrc + '" download style="color: #87CEEB;">Click here to download</a>';
+            });
+        </script>
+        
+        <a href="main.html" class="back-btn emotional">← Go Back</a>
+        <a href="main.html" class="back-btn">Home 🏠</a>
+    </div>
+
+    <script>
+        // Generate stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2 + 0.5;
+                const delay = Math.random() * 5;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        createStars();
+    </script>
+</body>
+</html>

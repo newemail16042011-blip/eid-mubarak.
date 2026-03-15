@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>A Letter For You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #1a0a2e, #2d1b4e, #4a2c6a);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+        }
+        
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Shooting Stars */
+        .shooting-stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+            border-radius: 50%;
+            animation: shoot 3s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0) rotate(-45deg); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translateX(300px) translateY(300px) rotate(-45deg); opacity: 0; }
+        }
+
+        /* Hearts */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: floatHeart 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-30px) scale(1.1); opacity: 1; }
+            100% { transform: translateY(0) scale(1); opacity: 0.7; }
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.3), rgba(255, 182, 193, 0.3));
+            border: 1px solid rgba(255, 105, 180, 0.5);
+            border-radius: 25px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            z-index: 10;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 105, 180, 0.5), rgba(255, 182, 193, 0.5));
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+        }
+
+        /* Card Design - Larger Vertical */
+        .card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            max-width: 700px;
+            width: 90%;
+            margin: 80px auto 20px;
+            position: relative;
+            z-index: 5;
+            min-height: 80vh;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #ff69b4);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0.7;
+            animation: borderGlow 3s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .card-title {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #ff69b4, #fff, #ff69b4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            font-weight: 600;
+        }
+
+        .card-text {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        .card-text p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .card-text p:first-child {
+            text-indent: 0;
+        }
+
+        .highlight {
+            color: #ff69b4;
+            font-style: italic;
+        }
+
+        .card-signature {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 22px;
+            color: #ff69b4;
+            font-weight: 500;
+        }
+
+        .card-decoration {
+            text-align: center;
+            font-size: 28px;
+            margin: 20px 0;
+            color: rgba(255, 105, 180, 0.8);
+        }
+
+        /* Video Player */
+        .video-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .video-container video {
+            max-width: 100%;
+            width: 100%;
+            max-height: 400px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(255, 105, 180, 0.4);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            body {
+                overflow-y: auto;
+                min-height: 100vh;
+            }
+
+            .card {
+                padding: 25px;
+                margin: 70px auto 15px;
+                border-radius: 15px;
+                min-height: 70vh;
+            }
+
+            .card-title {
+                font-size: 22px;
+            }
+
+            .card-text {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .card-text p {
+                margin-bottom: 15px;
+                text-indent: 0;
+            }
+
+            .card-signature {
+                font-size: 18px;
+            }
+
+            .back-btn {
+                top: 10px;
+                left: 10px;
+                padding: 10px 18px;
+                font-size: 12px;
+            }
+
+            .video-container video {
+                max-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <a href="main.html" class="back-btn">← Back</a>
+
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Shooting Stars -->
+    <div class="shooting-stars" id="shooting-stars"></div>
+
+    <!-- Hearts -->
+    <div class="hearts" id="hearts"></div>
+
+    <!-- Card Design -->
+    <div class="card">
+        <h2 class="card-title">💌 **A Letter For You** 💌</h2>
+        
+        <div class="card-text">
+            <p>Mujhe pata hai shayad tum mujhe gaaliyan de rahi hogi, ya tumhe yeh sab bakwaas lag raha hoga… phir bhi dil ki baat kehne ka mann hua, is liye keh raha hoon.</p>
+            
+            <p>Mujhe aaj tak yeh baat samajh nahi aayi… na main tumhe kabhi real life mein mila, na kabhi saamne dekha. Aur yeh bhi jaanta hoon ke shayad tumne kabhi mujhse pyar bhi nahi kiya. Phir bhi pata nahi kyun tumhare jaane ke baad mere dil mein kisi aur ke liye jagah hi nahi bani. Kabhi kabhi sochta hoon yeh kaisa ehsaas hai… jise samajhna bhi mushkil hai aur bhoolna bhi.</p>
+            
+            <p>Waise bhi maine tumse ek baat kahi thi — jitna pyar main apni mama se karta hoon, utni hi sachchai aur izzat ke saath tumhe bhi chahta hoon. Aur mama ki jagah koi aur nahi le sakta… isi liye shayad tumhari jagah bhi kisi aur ko dena mere liye mumkin nahi.</p>
+            
+            <p>Aur ek baat jo main dil se maanta hoon… tum waqai bohat achhi larki ho. Sirf achhi nahi, balkay bohat zyada achhi. Yeh baat main bas keh nahi raha, maine mehsoos bhi ki hai. Jab tum mujh se pyar karti thi na, wallah tumhara pyar kamaal ka hota tha. Tum un logon mein se ho jo sirf lafzon se nahi, balkay dil se pyar karte hain.</p>
+            
+            <p>Tumhara character bilkul <strong>pure gold</strong> jaisa hai — saaf, imaandaar aur qeemti. Aur agar sach kahun to <strong>diamond</strong> jaisa hai: mazboot bhi, roshan bhi, aur bilkul be-daag bhi. Aaj kal ke zamane mein aisa saaf dil aur aisa character bohat mushkil se milta hai.</p>
+            
+            <p>Main chahta to tumhe <strong>chaand</strong> bhi keh sakta tha, lekin chaand par bhi daag hote hain… aur tumhare character par koi daag nahi. Isi liye tum mujhe chaand se bhi zyada khoobsurat lagti ho, kyun ke asal khoobsurti chehre se nahi, insaan ke dil aur niyyat se hoti hai — aur tumhara dil bohat saaf hai.</p>
+            
+            <p>Haan, thodi si pagal to tum ho 😄 lekin woh bhi ek pyara sa pagalpan hai… jo kisi ko bhi muskuraane par majboor kar deta hai. Shayad isi wajah se tum aur bhi zyada real lagti ho — bilkul fake nahi, bilkul sachchi.</p>
+            
+            <p>Mujhe abhi tak yaad hai jab tum mujh se kehti thi, "Zindagi mein kabhi second shaadi ka sochna bhi mat." Aur main hasta tha aur kehta tha, "Pata nahi pehli bhi hogi ya nahi." Us waqt woh baat mazaak lagti thi… lekin aaj sochta hoon to samajh aata hai ke us baat mein tumhari care aur tumhari sachchi mohabbat chhupi hoti thi.</p>
+            
+            <p>Sach kahun to tumhari ek baat hamesha mere dil mein reh gayi: tumhara dil saaf hai, tumhari niyyat saaf hai, aur tumhara character bohat qeemti hai. Aaj kal ki duniya mein log aksar dikhawa dekhte hain… lekin asal qeemat insaan ke character ki hoti hai. Aur tumhara character waqai un kam logon mein se hai jise dekh kar insaan ke dil mein respect paida hoti hai.</p>
+            
+            <p>Tum jiske saath bhi ho, jahan bhi ho… <span class="highlight">Allah tumhe hamesha khush rakhe.</span> Tumhari zindagi mein sukoon ho, izzat ho, aur woh sab khushiyan ho jo tum deserve karti ho. Main dil se dua karta hoon ke Allah tumhe har dukh se bachaye aur tumhari har raah ko aasaan bana de.</p>
+            
+            <p>Aur haan… ek chhoti si baat aur. Shayad yeh thodi si pagalpan wali baat lage, lekin sach yeh hai ke main tumhara intezaar kar raha hoon… aur karta rahunga. Mujhe pata hai shayad tum kabhi wapas na aao… lekin dil ko umeed rakhne se kaun rok sakta hai.</p>
+            
+            <p><span class="highlight">Kya pata… zindagi ke kisi mod par, kisi din tum wapas aa jao. Chahe 10 saal baad, 20 saal baad… ya phir 60 saal baad hi sahi.</span></p>
+            
+            <p>Agar us waqt tak main zinda hua, to shayad muskura kar bas itna kahunga —</p>
+            
+            <p style="text-align: center; font-size: 20px; color: #ff69b4;">**"Dekho… main abhi bhi yahin hoon."** 🙂</p>
+        </div>
+        
+        <div class="card-decoration">💕💖💕</div>
+        
+        <!-- Video Player -->
+        <div class="video-container">
+            <video id="loveVideo" controls onplay="muteMusic()" onended="unmuteMusic()">
+                <source src="Raah Dekhenge Teri Chahe Zamane Lag ja a.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        
+        <div class="card-signature">
+            Always Yours 💫
+        </div>
+    </div>
+
+    <script>
+        // Generate stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 150;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 2 + 1;
+                const delay = Math.random() * 5;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Generate floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            const heartEmojis = ['💕', '💖', '💗', '💓', '❤️', '💘', '💝'];
+            const heartCount = 20;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                
+                const x = Math.random() * 100;
+                const y = Math.random() * 80 + 10;
+                const delay = Math.random() * 5;
+                const duration = Math.random() * 3 + 5;
+                
+                heart.style.left = `${x}%`;
+                heart.style.top = `${y}%`;
+                heart.style.animationDelay = `${delay}s`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Generate shooting stars
+        function createShootingStars() {
+            const container = document.getElementById('shooting-stars');
+            const count = 5;
+            
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'shooting-star';
+                star.style.top = Math.random() * 60 + '%';
+                star.style.left = Math.random() * 50 + '%';
+                star.style.animationDelay = Math.random() * 8 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(star);
+            }
+        }
+
+        createStars();
+        createHearts();
+        createShootingStars();
+
+        // Background Music
+        const bgMusic = new Audio('Tu ki jane pyar mera.mp3');
+        bgMusic.loop = true;
+        bgMusic.volume = 0.5;
+
+        // Try to play music on page load
+        document.addEventListener('click', function() {
+            bgMusic.play().catch(e => console.log('Auto-play blocked'));
+        }, { once: true });
+
+        bgMusic.play().catch(e => console.log('Auto-play blocked'));
+
+        // Mute music when video plays
+        function muteMusic() {
+            bgMusic.pause();
+        }
+
+        // Unmute music when video ends
+        function unmuteMusic() {
+            bgMusic.play().catch(e => console.log('Play failed'));
+        }
+    </script>
+</body>
+</html>
